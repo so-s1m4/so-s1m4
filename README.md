@@ -1,4 +1,5 @@
-<picture><source media="(max-width: 650px) and (prefers-reduced-motion: reduce)" srcset="./assets/ride-small.png">
+<picture>
+  <source media="(max-width: 650px) and (prefers-reduced-motion: reduce)" srcset="./assets/ride-small.png">
   <source media="(max-width: 650px)" srcset="./assets/ride-small.gif">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/ride.png">
   <img width="100%" src="./assets/ride.gif" alt="Hey, I’m Max (so-s1m4), a full-stack developer. A motorcyclist codes above a neon city in the rain.">
@@ -11,13 +12,8 @@
 ### <picture><img src="./assets/mark.png" width="27" alt=""></picture> Selected projects
 
 <p align="center">
-  <a href="https://github.com/so-s1m4/QuestControl"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/quest-control.png">
-    <source media="(max-width: 700px)" width="100%" srcset="./assets/quest-control.gif">
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/quest-control.png">
-    <img width="49%" src="./assets/quest-control.gif" alt="QuestControl — Run an escape room from one dashboard. Angular, Node.js and Raspberry Pi."></picture></a>&ensp;<a href="https://github.com/so-s1m4/ai-router"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/ai-router.png">
-    <source media="(max-width: 700px)" width="100%" srcset="./assets/ai-router.gif">
-    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/ai-router.png">
-    <img width="49%" src="./assets/ai-router.gif" alt="AI Router — Route AI chats to your own machines. TypeScript, Socket.IO and Docker."></picture></a>
+  <a href="https://github.com/so-s1m4/QuestControl"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/quest-control.png"><source media="(max-width: 700px)" width="100%" srcset="./assets/quest-control.gif"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/quest-control.png"><img width="49%" src="./assets/quest-control.gif" alt="QuestControl — Run an escape room from one dashboard. Angular, Node.js and Raspberry Pi."></picture></a>&thinsp;
+  <a href="https://github.com/so-s1m4/ai-router"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/ai-router.png"><source media="(max-width: 700px)" width="100%" srcset="./assets/ai-router.gif"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/ai-router.png"><img width="49%" src="./assets/ai-router.gif" alt="AI Router — Route AI chats to your own machines. TypeScript, Socket.IO and Docker."></picture></a>
 </p>
 
 <details>
@@ -37,7 +33,8 @@
 
 ### <picture><img src="./assets/mark.png" width="27" alt=""></picture> My toolkit
 
-<picture><source media="(max-width: 700px)" srcset="./assets/stack-small.png">
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/stack-small.png">
   <img width="100%" src="./assets/stack.png" alt="TypeScript, Angular, Node.js, Python, PostgreSQL, Redis, Docker and Raspberry Pi">
 </picture>
 
