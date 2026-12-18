@@ -8,6 +8,12 @@ Each day gets five pixels of shoreline. A quiet day leaves a gap in the foregrou
 
 The bike stays near the camera. Its wheels spin while the railing, road markings and distant train move at different speeds. The loop is 144 frames at 20 fps, drawn at 600 × 210 pixels and doubled for display.
 
+## Three workshop windows
+
+The [QuestControl](https://github.com/so-s1m4/QuestControl) radio, [AI Router](https://github.com/so-s1m4/ai-router) terminal and [Botball Lab](https://github.com/so-s1m4/botball_app) robot each have their own loop. The three windows are 192 × 135 pixels before scaling. On narrow screens the signs move beside the rooms, making three 390 × 105 scenes. The same drawing functions render both layouts. The covers are illustrations of the projects.
+
+The two ticket stubs link to the school’s competition report and the certificate issuer. Their lettering and the shop signs use the same seven-row alphabet.
+
 ## Last train home
 
 The little train on the far bank has its own [puzzle on my profile](https://github.com/so-s1m4#last-train-home). The three platform signs are HTML `<details>` elements. GitHub handles opening each gate, so the puzzle works without a script or a separate site.
@@ -32,7 +38,10 @@ To draw a new date range, run `npm run refresh` instead. It uses curl to read th
 - [ride.cjs](ride.cjs) draws the skyline, lettering, sky, water and highway.
 - [rider.cjs](rider.cjs) draws the bike and rider.
 - [pixel.cjs](pixel.cjs) handles drawing, palette selection and frame encoding.
-- [objects.cjs](objects.cjs) draws the radio and terminal beside the project links.
+- [objects.cjs](objects.cjs) draws the radio and terminal used in the windows.
+- [studios.cjs](studios.cjs) renders both layouts and animates the robot, its forks and the conveyor.
+- [letters.cjs](letters.cjs) draws the pixel lettering.
+- [tickets.cjs](tickets.cjs) draws the medal, rosette and ticket stubs.
 - [icons.cjs](icons.cjs) draws the 20 × 20 school and contest sprites.
 - [station.cjs](station.cjs) draws the station, the train and a cat in a red scarf.
 - [wallpapers.cjs](wallpapers.cjs) frames the ride for a 3840 × 2160 desktop and a 1440 × 3200 phone.

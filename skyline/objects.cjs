@@ -162,5 +162,19 @@ function terminal(f) {
     }
   }
 }
-animate(s, __dirname + '/../assets/radio', 48, 80, 2, radio, true)
-animate(s, __dirname + '/../assets/terminal', 64, 70, 2, (f) => terminal((f + 45) % 64), true)
+if (require.main === module) {
+  animate(s, __dirname + '/../assets/radio', 48, 80, 2, radio, true)
+  animate(s, __dirname + '/../assets/terminal', 64, 70, 2, (f) => terminal((f + 45) % 64), true)
+}
+
+// Both props live on the same small canvas. Composite each frame before drawing the next one.
+module.exports = {
+  radio(f) {
+    radio(f)
+    return s
+  },
+  terminal(f) {
+    terminal((f + 45) % 64)
+    return s
+  },
+}

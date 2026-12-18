@@ -2,7 +2,7 @@
   "name": "so-s1m4-night-ride",
   "private": true,
   "scripts": {
-    "build": "node ride.cjs && node objects.cjs && node icons.cjs && node station.cjs && node wallpapers.cjs",
+    "build": "node ride.cjs && node objects.cjs && node icons.cjs && node station.cjs && node wallpapers.cjs && node studios.cjs && node tickets.cjs",
     "refresh": "node calendar.cjs && npm run build"
   },
   "dependencies": {
