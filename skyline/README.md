@@ -8,6 +8,12 @@ Each day gets five pixels of shoreline. A quiet day leaves a gap in the foregrou
 
 The bike stays near the camera. Its wheels spin while the railing, road markings and distant train move at different speeds. The loop is 144 frames at 20 fps, drawn at 600 × 210 pixels and doubled for display.
 
+## Last train home
+
+The little train on the far bank has its own [puzzle on my profile](https://github.com/so-s1m4#last-train-home). The three platform signs are HTML `<details>` elements. GitHub handles opening each gate, so the puzzle works without a script or a separate site.
+
+The station and carriage share a 510 × 162 canvas. The station loops every 72 frames. In the carriage the skyline moves six pixels per frame, so the 576-pixel strip wraps around in exactly 96 frames. Each animation has a still for readers who prefer reduced motion.
+
 ## Rebuild
 
 With Node.js and npm, run the following from this directory.
@@ -17,7 +23,7 @@ npm ci
 npm run build
 ```
 
-This redraws the GIFs and their still frames in [assets](../assets) from the checked-in [daily totals](days.json). The build works offline once the dependencies are installed.
+This redraws the animations, still frames, icons and wallpapers in [assets](../assets). The skyline uses the checked-in [daily totals](days.json). The build works offline once the dependencies are installed.
 
 To draw a new date range, run `npm run refresh` instead. It uses curl to read the public contribution calendar, checks its totals, saves the last 120 completed days and rebuilds the scene. The dates in the profile caption and this note are editorial text.
 
@@ -27,4 +33,7 @@ To draw a new date range, run `npm run refresh` instead. It uses curl to read th
 - [rider.cjs](rider.cjs) draws the bike and rider.
 - [pixel.cjs](pixel.cjs) handles drawing, palette selection and frame encoding.
 - [objects.cjs](objects.cjs) draws the radio and terminal beside the project links.
+- [icons.cjs](icons.cjs) draws the 20 × 20 school and contest sprites.
+- [station.cjs](station.cjs) draws the station, the train and a cat in a red scarf.
+- [wallpapers.cjs](wallpapers.cjs) frames the ride for a 3840 × 2160 desktop and a 1440 × 3200 phone.
 - [calendar.cjs](calendar.cjs) reads dates and counts without credentials.

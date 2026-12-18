@@ -268,10 +268,11 @@ function wordmark() {
 const drawBike = require('./rider.cjs')
 sky()
 city()
+const clean = pixels.slice()
 wordmark()
 const still = pixels.slice()
-function frame(f) {
-  pixels.set(still)
+function frame(f, backdrop = still, bikeX) {
+  pixels.set(backdrop)
   const t = f / frames
   for (const [x, y, p] of stars) {
     const a = sin(TAU * (p / 144 + t * 2))
@@ -314,6 +315,12 @@ function frame(f) {
   }
   highway(f)
   const x = round(265 + 72 * sin(TAU * t) + 21 * sin(TAU * t * 2 + 0.4))
-  drawBike(s, x, 127 + round(2 * sin(TAU * t * 2)), t)
+  drawBike(s, bikeX ?? x, 127 + round(2 * sin(TAU * t * 2)), t)
 }
-animate(s, __dirname + '/../assets/night-ride', frames, 50, 2, frame)
+if (require.main === module) animate(s, __dirname + '/../assets/night-ride', frames, 50, 2, frame)
+
+// Unlettered scene for the two wallpaper compositions.
+module.exports = (f, bikeX) => {
+  frame(f, clean, bikeX)
+  return s
+}
