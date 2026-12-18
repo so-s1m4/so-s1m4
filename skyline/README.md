@@ -1,0 +1,30 @@
+# Night ride
+
+[![A motorcyclist rides past my GitHub activity at sunset](../assets/night-ride.gif)](../assets/night-ride.gif)
+
+The high-rises come from [my public GitHub calendar](https://github.com/so-s1m4). The image uses 120 completed days, ordered from left to right. The first is August 20, 2026. The last is December 17, 2026.
+
+Each day gets five pixels of shoreline. A quiet day leaves a gap in the foreground. On an active day the tower rises by `21 + round(10.3 × log₂(1 + contributions))` pixels. The logarithm keeps a day with one contribution visible next to October 25, which had 152. The hills, low buildings and reflections fill in the background.
+
+The bike stays near the camera. Its wheels spin while the railing, road markings and distant train move at different speeds. The loop is 144 frames at 20 fps, drawn at 600 × 210 pixels and doubled for display.
+
+## Rebuild
+
+With Node.js and npm, run the following from this directory.
+
+```sh
+npm ci
+npm run build
+```
+
+This redraws the GIFs and their still frames in [assets](../assets) from the checked-in [daily totals](days.json). The build works offline once the dependencies are installed.
+
+To draw a new date range, run `npm run refresh` instead. It uses curl to read the public contribution calendar, checks its totals, saves the last 120 completed days and rebuilds the scene. The dates in the profile caption and this note are editorial text.
+
+## Files
+
+- [ride.cjs](ride.cjs) draws the skyline, lettering, sky, water and highway.
+- [rider.cjs](rider.cjs) draws the bike and rider.
+- [pixel.cjs](pixel.cjs) handles drawing, palette selection and frame encoding.
+- [objects.cjs](objects.cjs) draws the radio and terminal beside the project links.
+- [calendar.cjs](calendar.cjs) reads dates and counts without credentials.

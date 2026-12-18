@@ -1,0 +1,12 @@
+{
+  "name": "so-s1m4-night-ride",
+  "private": true,
+  "scripts": {
+    "build": "node ride.cjs && node objects.cjs",
+    "refresh": "node calendar.cjs && npm run build"
+  },
+  "dependencies": {
+    "gifenc": "1.0.3",
+    "pngjs": "7.0.0"
+  }
+}
