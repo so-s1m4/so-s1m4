@@ -22,7 +22,7 @@ const ink = 0x060925,
   purple = 0xb489ff
 const lights = [amber, aqua, mint]
 const labels = ['ESCAPE ROOMS', 'SELF-HOSTED CHAT', 'ROBOT SIMULATOR']
-const out = __dirname + '/../assets/'
+const out = __dirname + '/../assets/window-'
 function paste(prop, x, y) {
   for (let j = 0; j < prop.h; j++)
     for (let i = 0; i < prop.w; i++) {
