@@ -1,8 +1,6 @@
-const { PNG } = require('pngjs')
-const fs = require('node:fs')
-const { surface, random, mix } = require('./pixel.cjs')
+const { surface, random, mix, animate } = require('./pixel.cjs')
 const type = require('./letters.cjs')
-const { round, cos, sin, PI, floor } = Math
+const { round, cos, sin, PI, floor, abs, max, min, sqrt } = Math
 const W = 244,
   H = 68
 const s = surface(W, H),
@@ -140,14 +138,54 @@ function ticket(i) {
     }
   }
   for (const x of [0, W - 1]) for (const y of [0, H - 1]) disk(x, y, 3, 0)
-  const scale = 3,
-    img = new PNG({ width: W * scale, height: H * scale })
-  for (let y = 0; y < img.height; y++)
-    for (let x = 0; x < img.width; x++) {
-      const px = pixels[floor(y / scale) * W + floor(x / scale)]
-      img.data.writeUInt32BE(px ? px * 256 + 255 : 0, (y * img.width + x) * 4)
-    }
-  fs.writeFileSync(__dirname + '/../assets/' + (i ? 'istqb' : 'acsc') + '.png', PNG.sync.write(img))
+  const still = pixels.slice()
+  const end = i ? 'istqb' : 'acsc'
+  // Light catches the raised metal, then the scanner reads the perforated stub.
+  animate(
+    s,
+    __dirname + '/../assets/' + end,
+    72,
+    80,
+    3,
+    (f) => {
+      pixels.set(still)
+      const t = (f / 72 + (i ? 0.41 : 0)) % 1
+      if (t < 0.34) {
+        const x0 = -3 + t * 220
+        for (let y = 8; y < 60; y++)
+          for (let x = 8; x < 57; x++) {
+            const d = abs(x + y * 0.39 - x0 - 10)
+            const r = sqrt((x - 32) ** 2 + (y - (i ? 29 : 40)) ** 2)
+            if (r > (i ? 20 : 16) || d > 7) continue
+            const base = still[y * W + x]
+            dot(x, y, mix(base, ice, (1 - d / 7) ** 2 * 0.67))
+          }
+      }
+      const a = sin(PI * min(1, max(0, (t - 0.2) / 0.21))) ** 2
+      if (a > 0.01) {
+        const x = i ? 46 : 44,
+          y = i ? 18 : 32
+        glow(x, y, 11, 11, paper, 0.78 * a)
+        const reach = round(a * 5)
+        for (let d = -reach; d <= reach; d++) {
+          dot(x + d, y, ice)
+          dot(x, y + d, ice)
+        }
+      }
+      if (t > 0.42 && t < 0.82) {
+        const u = (t - 0.42) / 0.4
+        const y = round(7 + 52 * u)
+        const c = i ? 0x38ffdf : 0xff7846
+        glow(229, y, 12, 7, c, 0.72)
+        for (let x = 219; x <= 238; x++) {
+          dot(x, y, mix(still[y * W + x], c, min(1, 6 * sin(PI * u))))
+        }
+        box(219, y, 2, 1, ice)
+        box(237, y, 2, 1, ice)
+      }
+    },
+    'fixed',
+  )
 }
 ticket(0)
 ticket(1)

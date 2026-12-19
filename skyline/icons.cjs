@@ -22,23 +22,30 @@ const palette = {
   m: 0x7affcc,
   k: 0xac6033,
 }
+const sprites = {}
 function sprite(name, rows) {
-  const img = new PNG({ width: 80, height: 80 })
+  const shape = []
+  sprites[name] = shape
+  const img = require.main === module ? new PNG({ width: 80, height: 80 }) : null
+  const top = Math.floor((20 - rows.length) / 2)
   for (const [j, row] of rows.entries()) {
     if (row.length > 20) throw Error(row)
+    const left = Math.floor((20 - row.length) / 2)
     for (let i = 0; i < row.length; i++) {
       if (row[i] === '.') continue
       const col = palette[row[i]]
       if (col === undefined) throw Error('Undefined color for ' + name)
+      shape.push([left + i, top + j, col])
+      if (!img) continue
       for (let v = 0; v < 4; v++)
         for (let u = 0; u < 4; u++) {
-          const x = 4 * (i + Math.floor((20 - row.length) / 2)) + u,
-            y = 4 * (j + Math.floor((20 - rows.length) / 2)) + v
+          const x = 4 * (left + i) + u,
+            y = 4 * (top + j) + v
           img.data.writeUInt32BE(col * 256 + 255, (80 * y + x) * 4)
         }
     }
   }
-  fs.writeFileSync(__dirname + '/../assets/' + name + '.png', PNG.sync.write(img))
+  if (img) fs.writeFileSync(__dirname + '/../assets/' + name + '.png', PNG.sync.write(img))
 }
 sprite('satchel', [
   '.......######.......',
@@ -214,3 +221,5 @@ sprite('bot', [
   '.#bbbs#......#bbbs#.',
   '..####........####..',
 ])
+
+module.exports = sprites

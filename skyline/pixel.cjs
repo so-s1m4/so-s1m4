@@ -78,6 +78,8 @@ function animate(s, name, frames, delay, scale, draw, cutout = false) {
   const { w, h } = s,
     encoder = GIFEncoder()
   const lookup = new Map()
+  // A fixed silhouette keeps the holes in the ticket stubs without redrawing the entire ticket.
+  const redraw = cutout && cutout !== 'fixed'
   let colors, prev
   for (let f = 0; f < frames; f++) {
     draw(f)
@@ -121,7 +123,7 @@ function animate(s, name, frames, delay, scale, draw, cutout = false) {
         lookup.set(col, k)
       }
       idx[i] = k
-      if (!cutout && prev && prev[i] === k) continue
+      if (!redraw && prev && prev[i] === k) continue
       const start = (floor(i / w) * w * scale + (i % w)) * scale
       for (let j = 0; j < scale; j++) {
         const offset = start + j * w * scale
@@ -132,7 +134,7 @@ function animate(s, name, frames, delay, scale, draw, cutout = false) {
       palette: f ? undefined : colors,
       transparent: true,
       transparentIndex: 255,
-      dispose: cutout ? 2 : 1,
+      dispose: redraw ? 2 : 1,
       delay,
       repeat: 0,
     })

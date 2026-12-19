@@ -1,5 +1,6 @@
 // The concourse at midnight and the view from the last train.
 const { surface, random, mix, animate } = require('./pixel.cjs')
+const { playSign } = require('./signs.cjs')
 const { floor, round, sin, cos, PI, abs } = Math
 const TAU = 2 * PI,
   W = 510,
@@ -318,58 +319,60 @@ function station() {
   const base = pixels.slice(),
     r = random(913)
   const drops = Array.from({ length: 138 }, () => [floor(r() * W), r(), 1 + floor(3 * r())])
-  animate(
-    s,
-    out + 'platforms',
-    72,
-    80,
-    2,
-    (f) => {
-      const t = f / 72
-      pixels.set(base)
-      for (let [x, y, v] of drops) {
-        const u = (y + v * t) % 1
-        const xi = x - round(10 * u),
-          yi = round(25 + u * 77)
-        if (
-          xi < 11 ||
-          xi > 454 ||
-          abs(((xi + 85) % 170) - 85) < 12 ||
-          (abs((xi % 170) - 85) < 27 && yi < 67) ||
-          (abs((xi % 170) - 85) > 16 && abs((xi % 170) - 85) < 34 && yi >= 88)
+  function frame(f) {
+    const t = f / 72
+    pixels.set(base)
+    for (let [x, y, v] of drops) {
+      const u = (y + v * t) % 1
+      const xi = x - round(10 * u),
+        yi = round(25 + u * 77)
+      if (
+        xi < 11 ||
+        xi > 454 ||
+        abs(((xi + 85) % 170) - 85) < 12 ||
+        (abs((xi % 170) - 85) < 27 && yi < 67) ||
+        (abs((xi % 170) - 85) > 16 && abs((xi % 170) - 85) < 34 && yi >= 88)
+      )
+        continue
+      box(xi, yi, 1, 1 + v, mix(pixels[yi * W + xi], 0x77cfff, 0.37))
+    }
+    for (let [x, phase] of [
+      [126, 0],
+      [379, 0.2],
+    ]) {
+      const a = (1 + sin(TAU * (3 * t + phase))) / 2
+      dot(x, 39, mix(coral, white, a))
+      glow(x, 39, 9, 8, coral, a)
+    }
+    for (let i = 0; i < 3; i++) {
+      let x = 85 + 170 * i
+      const a = sin(TAU * (2 * t - i / 3))
+      glow(x, 62, 47, 18, colors[i], 0.19 + 0.13 * a)
+      for (let j = 0; j < 5; j++) {
+        const progress = (j * 0.618 + t * 3) % 1
+        box(
+          x - 32 + 17 * j,
+          134 + ((j * 13) % 26),
+          round(10 * progress),
+          1,
+          mix(0x252450, colors[i], 0.64 * (1 - progress)),
         )
-          continue
-        box(xi, yi, 1, 1 + v, mix(pixels[yi * W + xi], 0x77cfff, 0.37))
       }
-      for (let [x, phase] of [
-        [126, 0],
-        [379, 0.2],
-      ]) {
-        const a = (1 + sin(TAU * (3 * t + phase))) / 2
-        dot(x, 39, mix(coral, white, a))
-        glow(x, 39, 9, 8, coral, a)
-      }
-      for (let i = 0; i < 3; i++) {
-        let x = 85 + 170 * i
-        const a = sin(TAU * (2 * t - i / 3))
-        glow(x, 62, 47, 18, colors[i], 0.19 + 0.13 * a)
-        for (let j = 0; j < 5; j++) {
-          const progress = (j * 0.618 + t * 3) % 1
-          box(
-            x - 32 + 17 * j,
-            134 + ((j * 13) % 26),
-            round(10 * progress),
-            1,
-            mix(0x252450, colors[i], 0.64 * (1 - progress)),
-          )
-        }
-      }
-      cat(41, 121, t)
-      // Light from the drink machine falls onto the wet tiles.
-      if (f % 36 < 18) box(483, 107, 8, 2, cream)
-    },
-    false,
-  )
+    }
+    cat(41, 121, t)
+    // Light from the drink machine falls onto the wet tiles.
+    if (f % 36 < 18) box(483, 107, 8, 2, cream)
+  }
+  animate(s, out + 'platforms', 72, 80, 2, frame)
+  // One hit area covers the complete platform and its illuminated play sign.
+  const sign = surface(W, 40),
+    entrance = surface(W, H + sign.h)
+  animate(entrance, out + 'play-train', 72, 80, 2, (f) => {
+    frame(f)
+    playSign(sign, f / 72)
+    entrance.pixels.set(pixels)
+    entrance.pixels.set(sign.pixels, W * H)
+  })
 }
 station()
 
