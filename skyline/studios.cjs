@@ -5,7 +5,7 @@ const type = require('./letters.cjs')
 const { PI, sin, cos, floor, round, min, max } = Math
 const TAU = 2 * PI,
   W = 192,
-  H = 135
+  H = 151
 const s = surface(W, H)
 const { box, dot, line, poly, disk, glow, pixels } = s
 const ink = 0x060925,
@@ -21,6 +21,7 @@ const ink = 0x060925,
   mint = 0x5affbc,
   purple = 0xb489ff
 const lights = [amber, aqua, mint]
+const labels = ['ESCAPE ROOMS', 'SELF-HOSTED CHAT', 'ROBOT SIMULATOR']
 const out = __dirname + '/../assets/'
 function paste(prop, x, y) {
   for (let j = 0; j < prop.h; j++)
@@ -82,7 +83,8 @@ function windowView(room) {
         const v = x + d - floor((j - 33) * 0.68)
         dot(v, j, mix(pixels[W * j + v], 0xaba7ff, 0.095))
       }
-  for (let j = 93; j < H; j++) box(0, j, W, 1, mix(mix(0x323575, light, 0.12), 0x0e0e35, (j - 93) / 36))
+  for (let j = 93; j < 128; j++)
+    box(0, j, W, 1, mix(mix(0x323575, light, 0.12), 0x0e0e35, (j - 93) / 36))
   box(0, 93, W, 2, ink)
   box(0, 95, W, 1, mix(light, 0x595397, 0.53))
   for (let i = 0; i < 150; i++) {
@@ -92,13 +94,20 @@ function windowView(room) {
   }
   for (let x = -15; x < W + 40; x += 32) line(x, 96, x + (x - 96) * 0.35, 129, bg)
   for (const y of [100, 109, 123]) box(0, y, W, 1, bg)
-  box(0, 127, W, 8, ink)
+  box(0, 127, W, H - 127, ink)
   box(0, 127, W, 1, grey)
   box(0, 129, W, 1, navy)
   for (const x of [4, 144]) {
     box(x, 130, 44, 2, navy)
     box(x + 2, 130, 14, 1, light)
   }
+  type(s, labels[room], 96, 136, mix(ice, light, 0.4), { center: true, bold: 1, space: 2 })
+  for (const x of [6, W - 12]) {
+    box(x, 139, 6, 1, light)
+    box(x, 138, 1, 3, steel)
+    box(x + 5, 138, 1, 3, steel)
+  }
+  box(0, H - 1, W, 1, navy)
   // Upper fascia, stencilled name, trim and two small recessed lamps.
   box(0, 0, W, 30, ink)
   for (let j = 1; j < 27; j++) box(0, j, W, 1, mix(mix(navy, light, 0.13), bg, j / 26))
@@ -418,7 +427,7 @@ function delivery(f) {
   wheel(x - 17, y - 11, drive * 4)
   wheel(x + 16, y - 11, drive * 4)
 }
-// On a phone the three windows stack. Move each sign beside its room and add one technical detail.
+// On a phone the three windows stack. Move each sign beside its room with its caption.
 function narrow(i) {
   const banner = surface(390, 105),
     r = random(13 + i),
@@ -457,10 +466,10 @@ function narrow(i) {
   type(banner, title, 291, 24, ink, style)
   type(banner, title, 292, 22, mix(light, navy, 0.49), style)
   type(banner, title, 292, 20, (k) => mix(0xfffef3, light, max(0, k * 1.52 - 0.46)), style)
-  type(banner, ['RASPBERRY PI', 'TYPESCRIPT', 'GODOT 4'][i], 292, 54, 0xc0cfee, {
+  type(banner, labels[i], 292, 54, 0xc0cfee, {
     center: true,
     size: 2,
-    space: 2,
+    space: 1,
   })
   return banner
 }

@@ -10,7 +10,7 @@ The bike stays near the camera. Its wheels spin while the railing, road markings
 
 ## Three workshop windows
 
-The [QuestControl](https://github.com/so-s1m4/QuestControl) radio, [AI Router](https://github.com/so-s1m4/ai-router) terminal and [Botball Lab](https://github.com/so-s1m4/botball_app) robot each have their own loop. The three windows are 192 × 135 pixels before scaling. On narrow screens the signs move beside the rooms, making three 390 × 105 scenes. The same drawing functions render both layouts. The covers are illustrations of the projects.
+The [QuestControl](https://github.com/so-s1m4/QuestControl) radio, [AI Router](https://github.com/so-s1m4/ai-router) terminal and [Botball Lab](https://github.com/so-s1m4/botball_app) robot each have their own loop. The three windows are 192 × 151 pixels before scaling. On narrow screens the signs and captions move beside the rooms, making three 390 × 105 scenes. The same drawing functions render both layouts. The covers are illustrations of the projects.
 
 The two ticket stubs link to the school’s competition report and the certificate issuer. Their lettering and the shop signs use the same seven-row alphabet.
 
@@ -31,7 +31,7 @@ npm run build
 
 This redraws the animations, still frames, icons and wallpapers in [assets](../assets). The skyline uses the checked-in [daily totals](days.json). The build works offline once the dependencies are installed.
 
-To draw a new date range, run `npm run refresh` instead. It uses curl to read the public contribution calendar, checks its totals, saves the last 120 completed days and rebuilds the scene. The dates in the profile caption and this note are editorial text.
+To draw a new date range, run `npm run refresh` instead. It uses curl to read the public contribution calendar, checks its totals, saves the last 120 completed days and rebuilds the scene. The dates in the project notes and this file are editorial text.
 
 ## Files
 
@@ -42,7 +42,7 @@ To draw a new date range, run `npm run refresh` instead. It uses curl to read th
 - [studios.cjs](studios.cjs) renders both layouts and animates the robot, its forks and the conveyor.
 - [letters.cjs](letters.cjs) draws the pixel lettering.
 - [tickets.cjs](tickets.cjs) draws the medal, rosette and ticket stubs.
-- [icons.cjs](icons.cjs) draws the 20 × 20 school and contest sprites.
+- [icons.cjs](icons.cjs) draws the 20 × 20 navigation and project sprites.
 - [station.cjs](station.cjs) draws the station, the train and a cat in a red scarf.
 - [wallpapers.cjs](wallpapers.cjs) frames the ride for a 3840 × 2160 desktop and a 1440 × 3200 phone.
 - [calendar.cjs](calendar.cjs) reads dates and counts without credentials.

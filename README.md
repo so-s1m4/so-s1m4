@@ -1,57 +1,43 @@
-<a href="https://github.com/so-s1m4/so-s1m4/tree/main/skyline"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/night-ride.png"><img src="./assets/night-ride.gif" width="100%" alt="SO-S1M4. A pixel motorbike rides along the river at sunset. The lit towers show 120 days of my GitHub activity."></picture></a>
-
-<sub>My GitHub activity from Aug 20 to Dec 17, 2026. More contributions make a taller tower. [How I drew it](https://github.com/so-s1m4/so-s1m4/tree/main/skyline)</sub>
-
-## Hey, I’m Max.
-
-I study software engineering and build the part of an escape room the players never see.
+<a href="https://github.com/so-s1m4/so-s1m4/tree/main/skyline" title="How I drew 120 days of GitHub activity"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/night-ride.png"><img src="./assets/night-ride.gif" width="100%" alt="SO-S1M4. A pixel motorbike rides along the river at sunset. The lit towers show 120 days of my GitHub activity."></picture></a>
 
 <p align="center">
-  <a href="https://github.com/so-s1m4/QuestControl"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/quest-control-small.png"><source media="(max-width: 700px)" width="100%" srcset="./assets/quest-control-small.gif"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/quest-control.png"><img width="32.6%" src="./assets/quest-control.gif" alt="QuestControl. A radio plays a voice hint in an escape room."></picture></a>
-  <a href="https://github.com/so-s1m4/ai-router"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/ai-router-small.png"><source media="(max-width: 700px)" width="100%" srcset="./assets/ai-router-small.gif"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/ai-router.png"><img width="32.6%" src="./assets/ai-router.gif" alt="AI Router. A terminal sends a request and gets a reply."></picture></a>
-  <a href="https://github.com/so-s1m4/botball_app"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/botball-small.png"><source media="(max-width: 700px)" width="100%" srcset="./assets/botball-small.gif"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/botball.png"><img width="32.6%" src="./assets/botball.gif" alt="Botball Lab. A wheeled robot delivers a cube."></picture></a>
+  <a href="https://www.linkedin.com/in/maksym-rvachov-32b68238a/"><picture><source media="(max-width: 550px)" width="19" srcset="./assets/badge.png"><img width="27" align="absmiddle" src="./assets/badge.png" alt=""></picture>&nbsp;<strong>LinkedIn</strong></a>&nbsp;&nbsp;
+  <a href="https://leetcode.com/u/m0sk1tu4/"><picture><source media="(max-width: 550px)" width="19" srcset="./assets/code.png"><img width="27" align="absmiddle" src="./assets/code.png" alt=""></picture>&nbsp;<strong>LeetCode</strong></a>&nbsp;&nbsp;
+  <a href="https://github.com/so-s1m4?tab=repositories"><picture><source media="(max-width: 550px)" width="19" srcset="./assets/disks.png"><img width="27" align="absmiddle" src="./assets/disks.png" alt=""></picture>&nbsp;<strong>Repos</strong></a>
 </p>
 
-**[QuestControl](https://github.com/so-s1m4/QuestControl)** connects an Angular dashboard to a [Raspberry Pi](https://github.com/so-s1m4/QuestControl/blob/main/docs/RASPBERRY_PI.md) in an escape room. The game master can talk to the team live or send a recorded hint.
-
-**[AI Router](https://github.com/so-s1m4/ai-router)** lets me use Codex across several machines from one self-hosted chat. Each [TypeScript runner](https://github.com/so-s1m4/ai-router/tree/main/runner) keeps its files and logins local.
-
-**[Botball Lab](https://github.com/so-s1m4/botball_app)** is a Godot simulator where you build a robot and give it 60 seconds to deliver one cube. Too much weight up front and it tips over. [macOS release](https://github.com/so-s1m4/botball_app/releases/latest)
+<p align="center">
+  <a href="https://github.com/so-s1m4/QuestControl"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/quest-control-small.png"><source media="(max-width: 700px)" width="100%" srcset="./assets/quest-control-small.gif"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/quest-control.png"><img width="32.6%" src="./assets/quest-control.gif" alt="QuestControl · Escape room controls"></picture></a>
+  <a href="https://github.com/so-s1m4/ai-router"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/ai-router-small.png"><source media="(max-width: 700px)" width="100%" srcset="./assets/ai-router-small.gif"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/ai-router.png"><img width="32.6%" src="./assets/ai-router.gif" alt="AI Router · Self-hosted chat"></picture></a>
+  <a href="https://github.com/so-s1m4/botball_app"><picture><source media="(max-width: 700px) and (prefers-reduced-motion: reduce)" width="100%" srcset="./assets/botball-small.png"><source media="(max-width: 700px)" width="100%" srcset="./assets/botball-small.gif"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/botball.png"><img width="32.6%" src="./assets/botball.gif" alt="Botball Lab · Robot simulator"></picture></a>
+</p>
 
 <details>
-<summary><strong>Why hints don’t repeat automatically</strong></summary>
+<summary><strong>Behind the projects</strong></summary>
+
+I’m Max. I study software engineering and build the part of an escape room the players never see.
 
 <p>
-  <a href="https://github.com/so-s1m4/QuestControl/blob/main/docs/KRAMPUS_RADIO.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/radio.png"><img src="./assets/radio.gif" width="72" align="left" alt="The room radio"></picture></a>
-  You hear a clue, open the lock and start on the next puzzle. Then the same clue plays again. Did you miss something?
+  <a href="https://github.com/so-s1m4/QuestControl"><img width="31" align="absmiddle" src="./assets/radio.png" alt="">&nbsp;<strong>QuestControl</strong></a> &nbsp; Send <a href="https://github.com/so-s1m4/QuestControl/blob/main/docs/KRAMPUS_RADIO.md">voice hints</a> from Angular to a <a href="https://github.com/so-s1m4/QuestControl/blob/main/docs/RASPBERRY_PI.md">Raspberry Pi</a>.<br>
+  <a href="https://github.com/so-s1m4/ai-router"><img width="31" align="absmiddle" src="./assets/terminal.png" alt="">&nbsp;<strong>AI Router</strong></a> &nbsp; One chat for Codex on several machines. <a href="https://github.com/so-s1m4/ai-router/tree/main/runner">TypeScript runner</a><br>
+  <a href="https://github.com/so-s1m4/botball_app"><img width="31" align="absmiddle" src="./assets/bot.png" alt="">&nbsp;<strong>Botball Lab</strong></a> &nbsp; One robot, one cube, 60 seconds. <a href="https://github.com/so-s1m4/botball_app/releases/latest">Godot simulator for macOS</a><br>
+  <a href="https://github.com/so-s1m4/HTLink"><img width="31" align="absmiddle" src="./assets/satchel.png" alt="">&nbsp;<strong>HTLink</strong></a> &nbsp; Find a project team.<br>
+  <a href="https://github.com/so-s1m4/HTLBets"><img width="31" align="absmiddle" src="./assets/arcade.png" alt="">&nbsp;<strong>HTLBets</strong></a> &nbsp; Arcade with virtual credits.<br>
+  <a href="https://github.com/so-s1m4/CodingContestMCP"><img width="31" align="absmiddle" src="./assets/contest.png" alt="">&nbsp;<strong>CodingContestMCP</strong></a> &nbsp; Submit code (fork).
 </p>
 
-The Pi tells the dashboard when it receives a recording, starts playing it and finishes. If that last message gets lost, the dashboard flags the missing confirmation. The game master decides whether to play the clue again.
+[How I drew the skyline](https://github.com/so-s1m4/so-s1m4/tree/main/skyline) · Each tower shows one day of GitHub activity from Aug 20 to Dec 17, 2026.
 
-[Radio controls](https://github.com/so-s1m4/QuestControl/blob/main/docs/KRAMPUS_RADIO.md) &nbsp; / &nbsp; [Raspberry Pi agent](https://github.com/so-s1m4/QuestControl/blob/main/docs/RASPBERRY_PI.md)
+<sub>Ukrainian and Russian (native) · German (C1) · English (B1)</sub>
 
 </details>
-
-## School & competitions
 
 <p align="center">
   <a href="https://www.htlstp.ac.at/2026/10/14/bronze-fuer-informatik-schueler-bei-der-austrian-cyber-security-challenge-ascs-in-linz/"><picture><source media="(max-width: 600px)" width="100%" srcset="./assets/acsc.png"><img width="49%" src="./assets/acsc.png" alt="ACSC Junior 2026. Our team placed third in Linz. Read the school report."></picture></a>
   <a href="https://www.certible.com/badge/8990a2a9-c049-42d7-a119-b1d1cc28a4e1/"><picture><source media="(max-width: 600px)" width="100%" srcset="./assets/istqb.png"><img width="49%" src="./assets/istqb.png" alt="ISTQB Certified Tester, Foundation Level 4.0. Verify my badge on Certible."></picture></a>
 </p>
 
-<p>
-  <a href="https://github.com/so-s1m4/HTLink"><img width="31" align="absmiddle" src="./assets/satchel.png" alt=""></a> &nbsp;<a href="https://github.com/so-s1m4/HTLink"><strong>HTLink</strong></a> &nbsp; Find a project team.<br>
-  <a href="https://github.com/so-s1m4/HTLBets"><img width="31" align="absmiddle" src="./assets/arcade.png" alt=""></a> &nbsp;<a href="https://github.com/so-s1m4/HTLBets"><strong>HTLBets</strong></a> &nbsp; Arcade with virtual credits.<br>
-  <a href="https://github.com/so-s1m4/CodingContestMCP"><img width="31" align="absmiddle" src="./assets/contest.png" alt=""></a> &nbsp;<a href="https://github.com/so-s1m4/CodingContestMCP"><strong>CodingContestMCP</strong></a> &nbsp; Submit code (fork).
-</p>
-
-<sub>Ukrainian and Russian (native) · German (C1) · English (B1)</sub>
-
-[LinkedIn](https://www.linkedin.com/in/maksym-rvachov-32b68238a/) &nbsp; / &nbsp; [LeetCode](https://leetcode.com/u/m0sk1tu4/) &nbsp; / &nbsp; [All repositories](https://github.com/so-s1m4?tab=repositories)
-
-## Last train home
-
-<p>
+<p id="last-train-home">
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/platforms.png">
   <img src="./assets/platforms.gif" width="100%" alt="A rainy station at night. Three gates lead to platforms 1, 2 and 3. A black cat waits on a bench.">
@@ -59,7 +45,7 @@ The Pi tells the dashboard when it receives a recording, starts playing it and f
 </p>
 
 <details>
-<summary><strong>Catch the train</strong> &nbsp; · &nbsp; A one-minute puzzle</summary>
+<summary><strong>Play Last Train Home</strong> &nbsp; · &nbsp; 1 min</summary>
 
 See that little train across the river? It’s your last ride home.
 
